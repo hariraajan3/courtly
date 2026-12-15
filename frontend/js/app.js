@@ -19,7 +19,9 @@ const el = {
   pageUserInitial: document.getElementById("page-user-initial"),
   pageUserLabel: document.getElementById("page-user-label"),
   navBookingsLink: document.getElementById("nav-bookings-link"),
+  navBookLink: document.getElementById("nav-book-link"),
   navStaffLink: document.getElementById("nav-staff-link"),
+  sidebarToggle: document.getElementById("sidebar-toggle"),
   homeBookLink: document.getElementById("home-book-link"),
   homeBookingsLink: document.getElementById("home-bookings-link"),
   homeStaffLink: document.getElementById("home-staff-link"),
@@ -190,6 +192,9 @@ function renderAuthState() {
   }
   if (el.navBookingsLink) {
     el.navBookingsLink.hidden = !(state.user && state.user.role === "customer");
+  }
+  if (el.navBookLink) {
+    el.navBookLink.hidden = Boolean(state.user && state.user.role === "staff");
   }
   if (el.pageProfile) {
     el.pageProfile.hidden = !state.user;
@@ -706,6 +711,34 @@ if (el.logoutBtn) {
       window.location.replace("login.html");
     } catch (err) {
       showMessage(err.message, "error");
+    }
+  });
+}
+
+if (el.sidebarToggle) {
+  const sidebarOverlay = document.createElement("div");
+  sidebarOverlay.className = "sidebar-overlay";
+  sidebarOverlay.setAttribute("aria-hidden", "true");
+  document.body.appendChild(sidebarOverlay);
+
+  const closeSidebar = () => {
+    document.body.classList.remove("sidebar-open");
+    el.sidebarToggle.setAttribute("aria-expanded", "false");
+    el.sidebarToggle.setAttribute("aria-label", "Open navigation");
+  };
+
+  el.sidebarToggle.addEventListener("click", () => {
+    const isOpen = document.body.classList.toggle("sidebar-open");
+    el.sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+    el.sidebarToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  });
+  sidebarOverlay.addEventListener("click", closeSidebar);
+  document.querySelectorAll(".site-nav a").forEach((link) => {
+    link.addEventListener("click", closeSidebar);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeSidebar();
     }
   });
 }
