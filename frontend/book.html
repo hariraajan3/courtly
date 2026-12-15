@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Court – Aadukalam Sports Arena</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Aadukalam Sports Arena</h1>
+        <p class="subtitle">Football turfs, badminton courts and a cricket net in Salem. Open 6 AM to 10 PM.</p>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a id="nav-bookings-link" href="bookings.html" class="nav-link">My Bookings</a>
+          <a id="nav-staff-link" href="staff.html" class="nav-link" hidden>Staff Schedule</a>
+        </div>
+        <div class="nav-auth">
+          <div id="nav-guest" class="nav-auth-group">
+            <a href="login.html" class="nav-link">Log in</a>
+            <a href="register.html" class="nav-link">Register</a>
+          </div>
+          <div id="nav-user" class="nav-auth-group" hidden>
+            <span id="nav-user-name" class="nav-user-name"></span>
+            <button id="logout-btn" type="button" class="btn btn-nav-logout">Log out</button>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">© 2026 Aadukalam Sports Arena</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-topbar">
+      <h2>Slot selection</h2>
+      <div id="page-profile" class="page-profile" hidden>
+        <span id="page-user-initial" class="profile-initial"></span>
+        <span id="page-user-label"></span>
+      </div>
+    </div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="card booking-card" aria-labelledby="book-heading">
+      <div class="section-header booking-heading">
+        <div>
+          <p class="eyebrow">HOURLY COURT BOOKING</p>
+          <h2 id="book-heading">Choose your play time</h2>
+        </div>
+        <span id="selected-count" class="selection-count">0 hours selected</span>
+      </div>
+      <p class="muted-note">Pick up to three available one-hour slots. They do not need to be consecutive.</p>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="court-select">Court</label>
+          <select id="court-select"></select>
+        </div>
+        <div class="field">
+          <label for="date-input">Date</label>
+          <input id="date-input" type="date" />
+        </div>
+      </div>
+
+      <div id="slots" class="slots-grid" aria-label="Hourly slots"></div>
+      <div class="booking-summary">
+        <div>
+          <span class="summary-label">PRICE SUMMARY</span>
+          <p id="quote" class="quote-line">Choose up to 3 available one-hour slots.</p>
+        </div>
+        <button id="book-btn" type="button" class="btn btn-primary">Confirm booking</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/quote.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Schedule – Aadukalam Sports Arena</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Aadukalam Sports Arena</h1>
+        <p class="subtitle">Football turfs, badminton courts and a cricket net in Salem. Open 6 AM to 10 PM.</p>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a id="nav-bookings-link" href="bookings.html" class="nav-link">My Bookings</a>
+          <a id="nav-staff-link" href="staff.html" class="nav-link active" aria-current="page" hidden>Staff Schedule</a>
+        </div>
+        <div class="nav-auth">
+          <div id="nav-guest" class="nav-auth-group">
+            <a href="login.html" class="nav-link">Log in</a>
+            <a href="register.html" class="nav-link">Register</a>
+          </div>
+          <div id="nav-user" class="nav-auth-group" hidden>
+            <span id="nav-user-name" class="nav-user-name"></span>
+            <button id="logout-btn" type="button" class="btn btn-nav-logout">Log out</button>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">© 2026 Aadukalam Sports Arena</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-topbar">
+      <h2>Staff schedule</h2>
+      <div id="page-profile" class="page-profile" hidden>
+        <span id="page-user-initial" class="profile-initial"></span>
+        <span id="page-user-label"></span>
+      </div>
+    </div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section id="staff-guard" class="card" hidden>
+      <h2>Staff schedule</h2>
+      <p class="muted-note">Staff access is required to view all customer bookings.</p>
+      <a href="login.html" class="btn btn-primary">Log in as staff</a>
+    </section>
+
+    <section id="staff-section" class="card" aria-labelledby="staff-heading" hidden>
+      <div class="staff-header">
+        <h2 id="staff-heading">Staff schedule – all customer bookings</h2>
+        <div class="staff-filters">
+          <div class="field staff-filter-field">
+            <label for="staff-scope">View</label>
+            <select id="staff-scope">
+              <option value="all">All dates (booked &amp; cancelled)</option>
+              <option value="booked">Booked only (all dates)</option>
+              <option value="cancelled">Cancelled only (all dates)</option>
+              <option value="date">Selected date only</option>
+            </select>
+          </div>
+          <div class="field" id="staff-date-field" hidden>
+            <label for="staff-date-input">Date</label>
+            <input id="staff-date-input" type="date" />
+          </div>
+        </div>
+      </div>
+      <p id="staff-date-label" class="staff-date-label"></p>
+      <div id="staff-booked-group">
+        <h3 class="staff-subheading">Currently booked</h3>
+        <ul id="staff-booked-list" class="bookings-list"></ul>
+      </div>
+      <div id="staff-cancelled-group">
+        <h3 class="staff-subheading">Cancelled after booking</h3>
+        <ul id="staff-cancelled-list" class="bookings-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/quote.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

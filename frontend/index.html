@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aadukalam Sports Arena – Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Aadukalam Sports Arena</h1>
+        <p class="subtitle">Football turfs, badminton courts and a cricket net in Salem. Open 6 AM to 10 PM.</p>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+          <a id="nav-bookings-link" href="bookings.html" class="nav-link">My Bookings</a>
+          <a id="nav-staff-link" href="staff.html" class="nav-link" hidden>Staff Schedule</a>
+        </div>
+        <div class="nav-auth">
+          <div id="nav-guest" class="nav-auth-group">
+            <a href="login.html" class="nav-link">Log in</a>
+            <a href="register.html" class="nav-link">Register</a>
+          </div>
+          <div id="nav-user" class="nav-auth-group" hidden>
+            <span id="nav-user-name" class="nav-user-name"></span>
+            <button id="logout-btn" type="button" class="btn btn-nav-logout">Log out</button>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">© 2026 Aadukalam Sports Arena</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-topbar">
+      <h2>Home</h2>
+      <div id="page-profile" class="page-profile" hidden>
+        <span id="page-user-initial" class="profile-initial"></span>
+        <span id="page-user-label"></span>
+      </div>
+    </div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="card" aria-labelledby="welcome-heading">
+      <h2 id="welcome-heading">Welcome to Aadukalam Sports Arena</h2>
+      <p class="intro-text">
+        Book football turfs, badminton courts, or our cricket net by choosing up to three individual one-hour slots between 6 AM and 10 PM.
+        Peak hours (6 PM onwards) are +25%, weekends are +₹100/hour, plus 18% GST.
+      </p>
+      <div class="cta-row">
+        <a id="home-book-link" href="book.html" class="btn btn-primary">Find a court &amp; book</a>
+        <a id="home-bookings-link" href="bookings.html" class="btn btn-secondary" hidden>My Bookings</a>
+        <a id="home-staff-link" href="staff.html" class="btn btn-secondary" hidden>Staff Schedule</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="courts-heading">
+      <h2 id="courts-heading">Our Courts</h2>
+      <div id="courts-list" class="courts-grid">
+        <p class="muted-note">Loading courts…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/quote.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
